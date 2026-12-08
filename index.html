@@ -128,36 +128,54 @@
   .discard-card p{margin:0;font-size:14.5px;line-height:1.6;color:#dbe4f2;}
 
   /* DASHBOARD */
-  .dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;}
-  @media (max-width:600px){.dash-stats{grid-template-columns:1fr;}}
-  .dash-stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;}
-  .dash-stat .num{font-size:28px;font-weight:800;line-height:1;}
-  .dash-stat .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:800;margin-top:6px;}
-  .dash-stat.ativo .num{color:var(--ok);}
-  .dash-stat.planejado .num{color:var(--shield);}
-  .dash-stat.pausado .num{color:var(--muted);}
+  .dash-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px 22px;margin-bottom:26px;}
+  .dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+  .dash-head h3{margin:0;font-size:15px;}
+  .dash-head p{margin:4px 0 0;font-size:12.5px;color:var(--muted);max-width:520px;}
 
-  .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-  @media (max-width:720px){.dash-grid{grid-template-columns:1fr;}}
-  .dash-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;cursor:pointer;transition:.15s;}
-  .dash-card:hover{border-color:var(--navy);}
-  .dash-card .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
-  .dash-card h4{margin:0;font-size:16px;}
-  .dash-card .grp{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-top:3px;}
+  .dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;}
+  @media (max-width:760px){.dash-stats{grid-template-columns:repeat(2,1fr);}}
+  .dash-stat{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font-family:inherit;transition:.15s;border-left:3px solid transparent;}
+  .dash-stat:hover{border-color:var(--navy);}
+  .dash-stat .num{font-size:24px;font-weight:800;line-height:1;}
+  .dash-stat .lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:800;margin-top:5px;}
+  .dash-stat.total{border-left-color:var(--navy);}
+  .dash-stat.ativo{border-left-color:var(--ok);}
+  .dash-stat.ativo .num{color:var(--ok);}
+  .dash-stat.planejado{border-left-color:var(--shield);}
+  .dash-stat.planejado .num{color:var(--shield);}
+  .dash-stat.pausado{border-left-color:var(--muted);}
+  .dash-stat.is-active{background:var(--navy);border-left-color:var(--navy);}
+  .dash-stat.is-active .num,.dash-stat.is-active .lbl{color:#fff;}
+
+  .dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media (max-width:980px){.dash-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:640px){.dash-grid{grid-template-columns:1fr;}}
+  .dash-card{background:var(--cream);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;}
+  .dash-card:hover{border-color:var(--navy);box-shadow:0 4px 14px rgba(17,33,63,.08);}
+  .dash-card.flow{border-left-color:var(--flow);}
+  .dash-card.shield{border-left-color:var(--shield);}
+  .dash-card.flagship{border-left-color:var(--navy);}
+  .dash-card .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  .dash-card h4{margin:0;font-size:15px;}
+  .dash-card .grp{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-top:3px;}
   .dash-card.flow .grp{color:var(--flow);}
   .dash-card.shield .grp{color:var(--shield);}
   .dash-card.flagship .grp{color:var(--navy);}
+  .dash-card.is-hidden{display:none;}
 
-  .status-pill{border:none;font-size:11px;font-weight:800;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;text-transform:uppercase;letter-spacing:.3px;flex:0 0 auto;}
-  .status-pill.ativo{background:#1f7a67;color:#fff;}
+  .status-pill{border:none;font-size:10.5px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-transform:uppercase;letter-spacing:.3px;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;transition:.15s;}
+  .status-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .status-pill:hover{filter:brightness(.95);}
+  .status-pill.ativo{background:#e2f1ec;color:var(--ok);}
   .status-pill.pausado{background:#eceae3;color:var(--muted);}
   .status-pill.planejado{background:var(--shield-bg);color:var(--shield);}
 
-  .offer-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:12px;display:block;}
-  .offer-field{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13.5px;font-family:inherit;background:#f9f8f4;color:#2b3550;resize:none;}
-  .offer-field:focus{outline:2px solid var(--navy);background:#fff;}
-  .dash-note{font-size:12.5px;color:var(--muted);margin:10px 0 0;}
-  .dash-reset{background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:0;margin-top:4px;}
+  .offer-label{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:12px;display:block;}
+  .offer-field{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13px;line-height:1.45;font-family:inherit;background:#fff;color:#2b3550;resize:none;overflow:hidden;}
+  .offer-field:focus{outline:2px solid var(--navy);}
+  .dash-note{font-size:12.5px;color:var(--muted);margin:0;}
+  .dash-reset{background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:0;}
 </style>
 </head>
 <body>
@@ -198,11 +216,17 @@
         <h1>De 1 oferta para 6: mesmo estoque, públicos novos</h1>
         <p class="subtitle">Flow e Shield continuam sendo a mesma formulação. O que muda é o ângulo, o nome e a dor que a gente escolhe atacar em cada página.</p>
 
-        <div class="section-title">Dashboard de ofertas</div>
-        <p class="dash-note">Clique no selo de status de cada produto para alternar entre Ativo / Planejado / Pausado. Clique no campo de texto para editar a oferta em uso. Tudo é salvo automaticamente neste navegador.</p>
-        <div class="dash-stats" id="dash-stats"></div>
-        <div class="dash-grid" id="dash-grid"></div>
-        <button class="dash-reset" id="dash-reset">Restaurar valores padrão do dashboard</button>
+        <div class="dash-wrap">
+          <div class="dash-head">
+            <div>
+              <h3>Dashboard de ofertas</h3>
+              <p>Clique num cartão de status para filtrar. Clique no selo de cada produto para alternar Ativo / Planejado / Pausado. Clique no texto da oferta para editar — tudo salva automaticamente neste navegador.</p>
+            </div>
+            <button class="dash-reset" id="dash-reset">Restaurar valores padrão</button>
+          </div>
+          <div class="dash-stats" id="dash-stats"></div>
+          <div class="dash-grid" id="dash-grid"></div>
+        </div>
 
         <div class="overview-box">
           A ProVital hoje vende <strong>um único protocolo</strong> (Flow + Shield) para saúde da próstata. Esse mesmo estoque sustenta mais <strong>5 produtos novos</strong> — sem mudar a manipulação — porque os ativos de cada fórmula têm mecanismos que servem a outras dores. Cada "produto novo" é, na prática, uma página de vendas e um nome diferentes para a mesma cápsula.
@@ -536,21 +560,41 @@ function saveDashState(state){
 }
 
 let dashState = loadDashState();
+let dashFilter = "all";
+
+function autoGrow(el){
+  el.style.height = "auto";
+  el.style.height = (el.scrollHeight) + "px";
+}
 
 function renderDashboard(){
   const counts = { ativo: 0, planejado: 0, pausado: 0 };
   DASHBOARD_ITEMS.forEach(item => counts[dashState[item.id].status]++);
+  const total = DASHBOARD_ITEMS.length;
 
-  document.getElementById("dash-stats").innerHTML = `
-    <div class="dash-stat ativo"><div class="num">${counts.ativo}</div><div class="lbl">Ativos</div></div>
-    <div class="dash-stat planejado"><div class="num">${counts.planejado}</div><div class="lbl">Planejados</div></div>
-    <div class="dash-stat pausado"><div class="num">${counts.pausado}</div><div class="lbl">Pausados</div></div>
-  `;
+  const statDefs = [
+    { key: "all", cls: "total", num: total, lbl: "Produtos no total" },
+    { key: "ativo", cls: "ativo", num: counts.ativo, lbl: "Ativos" },
+    { key: "planejado", cls: "planejado", num: counts.planejado, lbl: "Planejados" },
+    { key: "pausado", cls: "pausado", num: counts.pausado, lbl: "Pausados" }
+  ];
 
-  document.getElementById("dash-grid").innerHTML = DASHBOARD_ITEMS.map(item => {
+  document.getElementById("dash-stats").innerHTML = statDefs.map(s => `
+    <button class="dash-stat ${s.cls} ${dashFilter === s.key ? "is-active" : ""}" data-dash-filter="${s.key}">
+      <div class="num">${s.num}</div><div class="lbl">${s.lbl}</div>
+    </button>
+  `).join("");
+
+  const ORDER = { ativo: 0, planejado: 1, pausado: 2 };
+  const items = DASHBOARD_ITEMS
+    .slice()
+    .sort((a, b) => ORDER[dashState[a.id].status] - ORDER[dashState[b.id].status]);
+
+  document.getElementById("dash-grid").innerHTML = items.map(item => {
     const s = dashState[item.id];
+    const hidden = (dashFilter !== "all" && s.status !== dashFilter) ? "is-hidden" : "";
     return `
-      <div class="dash-card ${item.group}" data-goto="${item.id}">
+      <div class="dash-card ${item.group} ${hidden}" data-goto="${item.id}">
         <div class="top-row">
           <div>
             <h4>${item.name}</h4>
@@ -559,10 +603,18 @@ function renderDashboard(){
           <button class="status-pill ${s.status}" data-dash-status="${item.id}">${STATUS_LABEL[s.status]}</button>
         </div>
         <span class="offer-label">Oferta em uso</span>
-        <textarea class="offer-field" rows="2" data-dash-offer="${item.id}">${s.offer}</textarea>
+        <textarea class="offer-field" rows="1" data-dash-offer="${item.id}">${s.offer}</textarea>
       </div>
     `;
   }).join("");
+
+  document.querySelectorAll("[data-dash-filter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-dash-filter");
+      dashFilter = (dashFilter === key) ? "all" : key;
+      renderDashboard();
+    });
+  });
 
   document.querySelectorAll("[data-dash-status]").forEach(btn => {
     btn.addEventListener("click", (e) => {
@@ -577,8 +629,10 @@ function renderDashboard(){
   });
 
   document.querySelectorAll("[data-dash-offer]").forEach(field => {
+    autoGrow(field);
     field.addEventListener("click", (e) => e.stopPropagation());
     field.addEventListener("input", () => {
+      autoGrow(field);
       const id = field.getAttribute("data-dash-offer");
       dashState[id].offer = field.value;
       saveDashState(dashState);
@@ -588,9 +642,7 @@ function renderDashboard(){
   document.querySelectorAll(".dash-card").forEach(card => {
     card.addEventListener("click", (e) => {
       if(e.target.closest("[data-dash-status]") || e.target.closest("[data-dash-offer]")) return;
-      const id = card.getAttribute("data-goto");
-      if(id === "flagship") showPage("flagship");
-      else showPage(id);
+      showPage(card.getAttribute("data-goto"));
     });
   });
 }
@@ -598,6 +650,7 @@ function renderDashboard(){
 document.getElementById("dash-reset").addEventListener("click", () => {
   localStorage.removeItem(DASH_KEY);
   dashState = loadDashState();
+  dashFilter = "all";
   renderDashboard();
 });
 
