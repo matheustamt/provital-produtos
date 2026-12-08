@@ -176,6 +176,17 @@
   .offer-field:focus{outline:2px solid var(--navy);}
   .dash-note{font-size:12.5px;color:var(--muted);margin:0;}
   .dash-reset{background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:0;}
+
+  /* MARKET STUDY */
+  .section-sub{font-size:12.5px;font-weight:800;color:var(--ink);margin:22px 0 10px;}
+  .strength-list{margin:0 0 4px;padding-left:20px;display:grid;gap:7px;font-size:14px;line-height:1.5;}
+  .angle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:4px;}
+  @media (max-width:720px){.angle-grid{grid-template-columns:1fr;}}
+  .angle-card{background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:10px;padding:12px 14px;}
+  .angle-card h5{margin:0 0 4px;font-size:13.5px;}
+  .angle-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.45;}
+  .market-table{margin-bottom:4px;}
+  .market-table td,.market-table th{font-size:13px;}
 </style>
 </head>
 <body>
@@ -275,6 +286,42 @@
         <div class="overview-box">
           É a oferta original da ProVital, vendida hoje para saúde da próstata. Combina os <strong>5 ativos do Flow</strong> (bloqueador natural de DHT) com os <strong>6 micronutrientes do Shield</strong>. Esse é o estoque-mãe: sem mudar a fórmula ou a manipulação, ele deu origem aos 5 produtos ao lado — só muda a dor, o nome e o ângulo de comunicação.
         </div>
+
+        <div class="section-title">Estudo de mercado</div>
+        <div class="card"><div class="label">Tamanho e dinâmica do mercado</div><p>BPH (hiperplasia benigna da próstata) afeta ~50% dos homens na faixa dos 50 anos e ~90% aos 80 — é uma das queixas de saúde masculina mais recorrentes e com maior disposição a gastar, pois impacta sono, vida sexual e rotina diária. O mercado de suplementos para próstata é maduro e amplamente dominado por fórmulas de ingrediente único (saw palmetto isolado); fórmulas multi-ativo com dose documentada por ingrediente ainda são minoria.</p></div>
+
+        <div class="section-sub">Pontos fortes de venda</div>
+        <ul class="strength-list">
+          <li>Fórmula combinada de 11 ativos (5 do Flow + 6 do Shield) cobre mecanismo hormonal (DHT) e suporte urinário/circulatório ao mesmo tempo — concorrentes de ingrediente único cobrem só uma frente.</li>
+          <li>Cada ativo tem dose e justificativa individual documentada — diferencial forte frente a fórmulas "proprietárias" que escondem a dose exata.</li>
+          <li>Produto-mãe de todo o portfólio: qualquer prova, estudo ou depoimento aqui também sustenta os 5 produtos derivados.</li>
+          <li>Público com alta urgência emocional (medo de cirurgia, de levantar à noite, de perder função sexual) e disposição a pagar por kits de assinatura.</li>
+        </ul>
+
+        <div class="section-sub">Ângulos a seguir</div>
+        <div class="angle-grid">
+          <div class="angle-card"><h5>Antes do alfabloqueador</h5><p>Para quem já ouviu do médico sobre tansulosina mas quer tentar o caminho natural antes de aceitar os efeitos sexuais.</p></div>
+          <div class="angle-card"><h5>Evitar a cirurgia (RTU)</h5><p>Falar com quem já foi avisado que, se não controlar, o próximo passo é cirurgia — maior gatilho de ação do nicho.</p></div>
+          <div class="angle-card"><h5>Dormir a noite inteira</h5><p>Mesmo ângulo que sustenta o NightFlow, mas aqui assumindo abertamente que é próstata — para quem já aceita o rótulo.</p></div>
+          <div class="angle-card"><h5>Fórmula completa vs. ingrediente único</h5><p>Contraste direto com saw palmetto isolado (a maioria do mercado): "1 ativo resolve 1 parte do problema; aqui são 11".</p></div>
+        </div>
+
+        <div class="section-sub">Concorrentes diretos (suplementos)</div>
+        <table class="market-table">
+          <tr><th>Marca</th><th>Posicionamento / preço</th><th>Ponto fraco a explorar</th></tr>
+          <tr><td>ProstaGenix</td><td>Marca mais buscada do nicho, multi-ingrediente, foco em beta-sitosterol em dose alta</td><td>Preço alto, pouca transparência sobre interação entre os ativos</td></tr>
+          <tr><td>Super Beta Prostate</td><td>Foco em beta-sitosterol, marketing agressivo de "reduzir idas ao banheiro"</td><td>Fórmula mais simples, menos ativos cobrindo o mecanismo hormonal (DHT)</td></tr>
+          <tr><td>Saw Palmetto isolado (Nature's Bounty, NOW Foods)</td><td>Ingrediente único, preço baixo, presença em qualquer farmácia/loja</td><td>Resolve só parcialmente — sem os outros ativos que atacam DHT e suporte urinário/circulatório juntos</td></tr>
+          <tr><td>New Chapter Prostate 5LX</td><td>Fórmula "whole food", posicionamento premium/orgânico</td><td>Preço alto, dose dos ativos-chave pouco transparente</td></tr>
+        </table>
+
+        <div class="section-sub">Alternativas médicas / medicamentos comumente receitados</div>
+        <table class="market-table">
+          <tr><th>Medicamento / procedimento</th><th>Como age</th><th>Efeitos colaterais comuns</th><th>Brecha para o natural</th></tr>
+          <tr><td>Tansulosina (Flomax) — alfabloqueador</td><td>Relaxa a musculatura da próstata e bexiga, facilitando o fluxo urinário</td><td>Tontura, hipotensão, ejaculação retrógrada</td><td>Protocolo Flow + Shield não tem ação sistêmica sobre pressão arterial nem esse efeito ejaculatório</td></tr>
+          <tr><td>Finasterida / Dutasterida — inibidores 5-ARI</td><td>Bloqueiam a conversão de testosterona em DHT, reduzindo o volume da próstata</td><td>Disfunção erétil, perda de libido, risco de síndrome pós-finasterida (PFS)</td><td>A fórmula usa inibição natural da 5-alfa-redutase, sem a mesma magnitude de efeito hormonal sistêmico documentado nesses fármacos</td></tr>
+          <tr><td>RTU (ressecção transuretral da próstata) — cirurgia</td><td>Remove cirurgicamente o tecido que obstrui a uretra</td><td>Procedimento invasivo, risco de ejaculação retrógrada permanente, tempo de recuperação</td><td>Protocolo Flow + Shield é posicionado como o caminho a tentar antes de chegar à indicação cirúrgica</td></tr>
+        </table>
 
         <div class="section-title">Fórmula combinada (11 ativos)</div>
         <table>
@@ -401,7 +448,34 @@ const PRODUCTS = {
     doseNote: "Dose já bate com a faixa estudada (saw palmetto 100–320 mg). Fórmula pronta, sem ajuste necessário.",
     offer: "Resultado leva de 4 a 6 meses — a oferta deve empurrar kits de 3 e 6 meses (ticket médio maior, menor frustração por expectativa mal calibrada).",
     complianceAvoid: ["“Treats hair loss”"],
-    complianceUse: ["“Supports healthy hair growth”"]
+    complianceUse: ["“Supports healthy hair growth”"],
+    market: {
+      overview: "Mercado global de suplementos para queda de cabelo vale ~US$8,7 bi (2026) e deve chegar a US$15,7 bi até 2035, crescendo forte na América do Norte. O segmento é dominado por marcas premium posicionadas 'perto da ciência, longe da receita' — mas quase todas evitam falar diretamente de DHT porque suas fórmulas não têm um inibidor de 5-alfa-redutase comprovado em dose relevante.",
+      strengths: [
+        "Mecanismo documentado (inibição da 5-alfa-redutase) — a maioria dos concorrentes vende blends de biotina/colágeno sem ação hormonal real.",
+        "Estudo clínico publicado com n=76 e desfecho objetivo (contagem de cabelo) — raro no segmento DTC, que normalmente usa 'estudos internos' fechados.",
+        "Mesma matéria-prima do produto Flagship já em produção — custo marginal baixo, sem precisar desenvolver fórmula nova.",
+        "Posicionamento 'sem receita, sem telehealth' compete direto contra Hims/Keeps sem a fricção de consulta e assinatura de prescrição.",
+        "Dose de saw palmetto (320mg) dentro da faixa mais estudada — diferencial frente a marcas com doses homeopáticas só para constar no rótulo."
+      ],
+      angles: [
+        ["Antes da finasterida", "Posicionar como o passo natural a tentar antes de aceitar o risco sexual de um 5-ARI oral."],
+        ["DHT local, não sistêmico", "Comparar o mecanismo local do produto com o bloqueio sistêmico da finasterida, que afeta o corpo todo."],
+        ["Ciência aberta vs. fórmula fechada", "Nutrafol e Viviscal escondem estudos próprios atrás de 'complexos patenteados'; aqui o estudo é público e citável."],
+        ["Sem telehealth, sem assinatura escondida", "Hims/Keeps empacotam o produto dentro de consulta médica e assinatura recorrente; aqui é compra direta."],
+        ["Conexão com a próstata", "Para quem já conhece a marca pelo Flow: 'o mesmo inimigo (DHT) ataca seu cabelo e sua próstata'."]
+      ],
+      competitors: [
+        ["Nutrafol", "Premium, ~US$88/mês, 'Synergen Complex' fechado, biotina + ashwagandha + saw palmetto diluído", "Preço alto e fórmula proprietária fechada — não cita dose nem mecanismo de DHT com clareza"],
+        ["Viviscal", "Foco em público feminino, proteína marinha (AminoMar)", "Não ataca DHT — mecanismo é nutrição do folículo, não bloqueio hormonal"],
+        ["Hims / Keeps", "Telehealth + minoxidil/finasterida por assinatura", "Exige consulta médica, receita e aceitar o risco sexual da finasterida"],
+        ["Nature's Bounty / HUM Nutrition", "Suplementos genéricos de prateleira, preço baixo", "Dose de saw palmetto abaixo da faixa estudada; sem prova clínica própria"]
+      ],
+      meds: [
+        ["Finasterida (Propecia) — inibidor 5-ARI oral", "Bloqueia a conversão de testosterona em DHT no corpo inteiro", "Disfunção erétil, perda de libido, ginecomastia, risco documentado de síndrome pós-finasterida (PFS)", "CrownFlow age com ativos vegetais locais, sem a ação hormonal sistêmica associada a esses efeitos"],
+        ["Minoxidil (Rogaine) — tópico", "Vasodilatador que estimula o folículo; não reduz DHT", "Irritação no couro cabeludo; precisa de uso contínuo para manter resultado, efeito cessa ao parar", "CrownFlow ataca a causa hormonal, podendo ser usado junto ou como alternativa sem aplicação tópica diária"]
+      ]
+    }
   },
 
   "nightflow": {
@@ -432,7 +506,32 @@ const PRODUCTS = {
     doseNote: "Fórmula atual já serve. Nenhum ajuste necessário.",
     offer: "Entra no público de sono — bem maior que o de próstata — e remove a barreira de vergonha do tema.",
     complianceAvoid: ["“Cures frequent urination”"],
-    complianceUse: ["“Supports restful, uninterrupted sleep”"]
+    complianceUse: ["“Supports restful, uninterrupted sleep”"],
+    market: {
+      overview: "O mercado de nocturia (acordar à noite para urinar) é avaliado em ~US$2,85 bi globalmente, com farmacêuticas lançando em 2025 um agonista de melatonina de liberação prolongada — sinal de que a indústria médica já reconhece a dor, mas a solução ainda é medicamentosa. No varejo, o mercado de 'sleep aid' é dominado por melatonina genérica, que não ataca a causa urinária do despertar.",
+      strengths: [
+        "Ângulo de sono evita 100% a palavra 'próstata' — abre o produto para um público maior e sem a barreira de vergonha do tema urológico.",
+        "Usa os mesmos ativos (beta-sitosterol, pygeum, licopeno, boro) já associados à redução da frequência urinária noturna.",
+        "Reposiciona o problema de forma que o cliente já entende e busca ativamente: 'dormir a noite toda', e não 'tratar bexiga'.",
+        "Mecanismo diferente da melatonina pura — ataca a causa física (produção urinária/próstata), não só o sistema do sono."
+      ],
+      angles: [
+        ["Reframe de diagnóstico", "'Você pensa que é insônia. Na verdade é sua bexiga te acordando' — vira o problema de 'mental' para 'físico e resolvível'."],
+        ["Antes da desmopressina", "Para quem já ouviu falar de remédios para nocturia, mostrar a alternativa sem o risco de hiponatremia."],
+        ["Produtividade e humor diurno", "Focar no custo social do sono picado: irritação, cansaço no trabalho — não no sintoma urinário em si."],
+        ["Diferente da melatonina comum", "'Melatonina ataca o sono. Isso ataca o motivo pelo qual seu sono é interrompido.'"]
+      ],
+      competitors: [
+        ["Melatonina genérica (Nature Made, OLLY Sleep)", "OTC, baixo custo, dose baixa (1–5mg)", "Ataca só o sistema do sono, não a causa urinária — não resolve quem desperta por vontade de urinar"],
+        ["ZzzQuil e similares", "Indutor de sono sintético, uso ocasional", "Sonolência residual no dia seguinte; não recomendado para uso prolongado"],
+        ["Suplementos de próstata tradicionais (ProstaGenix etc.)", "Vendidos abertamente para saúde da próstata", "Falam de próstata — perdem o público que não se identifica com esse rótulo"]
+      ],
+      meds: [
+        ["Desmopressina — análogo de hormônio antidiurético", "Reduz a produção de urina durante a noite", "Risco de hiponatremia (queda de sódio no sangue), perigoso em idosos; exige monitoramento médico", "NightFlow atua pela via nutricional, sem o risco de desequilíbrio de sódio"],
+        ["Zolpidem e outros 'Z-drugs' para insônia", "Sedativo hipnótico que induz o sono", "Dependência, sonolência residual, risco de queda em idosos — e não impede o despertar pela bexiga", "NightFlow ataca a causa do despertar, não apenas tenta sedar o paciente apesar da vontade de urinar"],
+        ["Tansulosina (uso off-label para nocturia)", "Alfa-bloqueador que relaxa o músculo da próstata/bexiga", "Tontura, hipotensão, ejaculação retrógrada", "NightFlow usa ativos vegetais sem efeito sistêmico sobre pressão arterial"]
+      ]
+    }
   },
 
   "wintershield": {
@@ -463,7 +562,33 @@ const PRODUCTS = {
     doseNote: "Fórmula atual serve. Licopeno, boro e cobre entram como 'bônus antioxidante'.",
     offer: "Ângulo mais fácil de aprovar em anúncio. Escalar mídia de outubro a março.",
     complianceAvoid: [],
-    complianceUse: []
+    complianceUse: [],
+    market: {
+      overview: "Mercado maduro e saturado, liderado por Emergen-C (nota máxima em ranking farmacêutico 2026), seguido por Airborne e Zicam — quase todos construídos em torno de vitamina C isolada. A combinação zinco + quercetina + D3 ainda é pouco explorada como produto principal (geralmente aparece diluída em fórmulas com vitamina C como protagonista), o que abre espaço de diferenciação clara.",
+      strengths: [
+        "Stack de 3 ativos (zinco, quercetina, D3) é mais completo que a maioria dos concorrentes, centrados em vitamina C.",
+        "Formato cápsula/softgel diário compete contra os pós efervescentes (Emergen-C, Airborne), que geram fadiga de sabor com o uso contínuo.",
+        "Sazonalidade (out–mar) facilita decisão de compra e permite picos de mídia previsíveis.",
+        "Ângulo mais fácil de aprovar em anúncio dentro de todo o portfólio — menor risco de compliance."
+      ],
+      angles: [
+        ["Recorrência, não imunidade abstrata", "Falar em 'parar de ficar doente toda temporada de frio', não em 'fortalecer o sistema imune' genérico."],
+        ["Produtividade e família", "Dor de perder dias de trabalho ou contaminar filhos/cônjuge — mais forte que o medo da doença em si."],
+        ["Stack vs. vitamina C isolada", "Posicionar como evolução do 'só vitamina C' que todo mundo já tentou e sente que não é suficiente."],
+        ["Sazonal com urgência real", "Usar a contagem regressiva real do inverno (outubro–março) como gatilho de urgência genuíno, não artificial."]
+      ],
+      competitors: [
+        ["Emergen-C", "Pó efervescente, vitamina C + B + zinco, líder de mercado", "Foco em vitamina C (já saturado na cabeça do consumidor), sem quercetina; fadiga de sabor no uso diário"],
+        ["Airborne", "Efervescente com vitamina C, zinco e herbais", "Fórmula genérica, sem diferenciação de dose; associada a 'remédio de resfriado já instalado', não prevenção contínua"],
+        ["Zicam", "Zinco em gummies/spray nasal", "Ativo único (zinco), sem quercetina ou D3; usado reativamente, não como rotina preventiva"],
+        ["Nature's Bounty Immune 24 Hour+", "Prateleira de farmácia, preço baixo", "Dose genérica, sem narrativa de combinação estudada"]
+      ],
+      meds: [
+        ["Antigripais OTC (Dayquil/Nyquil, Tylenol Resfriado)", "Alívio de sintomas (dor, febre, congestão)", "Sonolência, interação com álcool/outros medicamentos", "WinterShield age antes, como prevenção sazonal, não como alívio depois do sintoma aparecer"],
+        ["Antibióticos (uso indevido em infecções virais)", "Elimina bactérias — sem ação sobre vírus", "Resistência bacteriana, efeitos gastrointestinais, ineficaz na maioria dos resfriados/gripes", "WinterShield não compete com antibiótico, mas reduz a busca por um remédio que, na maioria dos casos, nem deveria ser usado"],
+        ["Vacina da gripe", "Prevenção específica contra cepas do vírus influenza", "Não protege contra resfriado comum nem outras cepas virais; eficácia varia por temporada", "WinterShield cobre a lacuna de proteção geral que a vacina, sozinha, não cobre"]
+      ]
+    }
   },
 
   "vitalshield": {
@@ -494,7 +619,32 @@ const PRODUCTS = {
     doseNote: "Ajustar boro de 3mg para 6–10mg. Zinco e D3 já estão ok.",
     offer: "Porta de entrada para o funil de disfunção erétil (Veo) como upsell.",
     complianceAvoid: ["“Works like TRT”"],
-    complianceUse: ["“Supports healthy free testosterone levels”"]
+    complianceUse: ["“Supports healthy free testosterone levels”"],
+    market: {
+      overview: "O mercado de testosterone boosters é grande e competitivo, com preço por dose girando entre ~US$1,17 (Roman) e ~US$2,50 (Prime Male). A maioria das fórmulas usa ashwagandha e zinco como carro-chefe; boro em dose terapêutica (6–10mg) é um ativo pouco usado pelos concorrentes mainstream — diferencial forte depois do ajuste de dose.",
+      strengths: [
+        "Usa o mesmo estoque do Shield já em produção — custo marginal baixo para entrar num mercado de ticket alto.",
+        "Boro em dose ajustada (6–10mg) tem prova piloto forte (+28% testosterona livre em 1 semana) — ativo raro nos concorrentes mainstream.",
+        "Posicionamento 'antes da TRT' evita a barreira médica/injeção, abrindo um público maior que não quer ou não pode começar reposição hormonal.",
+        "Zinco e D3 já têm respaldo consolidado na literatura sobre síntese hormonal, dando base científica aos outros ativos do stack."
+      ],
+      angles: [
+        ["Antes da TRT", "Para quem já pesquisou reposição hormonal mas tem medo da injeção, do acompanhamento médico e dos efeitos colaterais."],
+        ["Minerais que o corpo parou de produzir", "Framing de 'deficiência', não de 'booster artificial' — tira o peso de dopping."],
+        ["Sem agulha, sem gel", "Contraste direto e visual com TRT injetável/tópica — resolve a objeção de fricção médica."],
+        ["Energia e libido, não hipertrofia", "Diferenciar do nicho fitness/bodybuilder (TestoFuel, Hunter Test) e falar direto com o homem 40+ que só quer voltar a ter 'gás'."]
+      ],
+      competitors: [
+        ["TestoPrime", "~US$2,17/dose, ashwagandha KSM-66 + D3 + zinco, dose clínica", "Não usa boro em dose terapêutica; fórmula genérica 'tudo incluído' sem narrativa de deficiência mineral específica"],
+        ["Prime Male", "~US$2,50/dose, foco em homens 45+, cuida de SHBG e estrogênio", "Preço alto; fórmula complexa com muitos ativos, dificulta contar uma história simples"],
+        ["TestoFuel / Hunter Test", "Foco fitness/bodybuilding, ticket premium", "Posicionamento voltado à performance na academia — não ressoa com o público 40–60 cansado e fora do foco de hipertrofia"],
+        ["Roman Testosterone Support", "~US$1,17/dose, telehealth, assinatura", "Exige cadastro em plataforma de telessaúde; percepção de 'remédio', não de suplemento simples"]
+      ],
+      meds: [
+        ["TRT — Reposição de testosterona (injeção/gel)", "Repõe o hormônio diretamente, substituindo a produção natural", "Supressão da produção natural (infertilidade), policitemia, acne, oscilação de humor, exige monitoramento médico contínuo", "VitalShield dá suporte ao que o corpo já produz, sem suprimir o eixo hormonal nem exigir receita e acompanhamento"],
+        ["Citrato de clomifeno (uso off-label)", "Estimula o eixo hormonal a produzir mais testosterona própria", "Alterações visuais, oscilação de humor, exige receita e acompanhamento endocrinológico", "VitalShield oferece um primeiro passo sem necessidade de prescrição médica"]
+      ]
+    }
   },
 
   "shieldcardio": {
@@ -525,7 +675,34 @@ const PRODUCTS = {
     doseNote: "Ajustar quercetina de 400 para 500+mg e licopeno de 12 para 15+mg.",
     offer: "Copy deve usar sempre 'supports healthy blood pressure within normal range' — nunca 'baixa pressão alta'.",
     complianceAvoid: ["“Lowers high blood pressure”"],
-    complianceUse: ["“Supports healthy blood pressure within normal range”"]
+    complianceUse: ["“Supports healthy blood pressure within normal range”"],
+    market: {
+      overview: "Mercado de suplementos para pressão/circulação é grande, mas fragmentado entre categorias de ativo (beterraba/nitrato com HumanN, CoQ10 com Qunol, alho com Garlique). Poucos concorrentes usam licopeno e quercetina em dose terapêutica como protagonistas — a maioria trata esses dois como 'antioxidantes bônus', não como o mecanismo central do produto.",
+      strengths: [
+        "Usa 2 ativos com respaldo de meta-análise específico para pressão arterial (licopeno e quercetina), já citados na seção de prova.",
+        "Mesmo estoque do Shield — baixo custo marginal, só precisa ajustar 2 doses para sustentar o ângulo com mais força.",
+        "Posicionamento 'antes do remédio' fala direto com o público pré-hipertenso, maior e menos atendido que o público já diagnosticado e medicado.",
+        "Linguagem simples ('2 nutrientes, um do tomate, um da cebola') compete bem contra fórmulas complexas de 8–10 ingredientes dos concorrentes."
+      ],
+      angles: [
+        ["Antes da receita", "Para quem o médico já alertou ('fique de olho na pressão') mas ainda não prescreveu remédio — janela de decisão antes da medicalização."],
+        ["Simplicidade mecanística", "2 ativos, origem alimentar reconhecível (tomate, cebola) — contraste com fórmulas com nomes químicos difíceis de entender."],
+        ["Medo do desfecho, não do número", "Vender o medo de infarto/AVC, não o número da pressão em si — a dor emocional real do público."],
+        ["Alternativa ao sabor/cheiro ruim", "HumanN (beterraba) e Garlique (alho) têm barreira sensorial — ShieldCardio pode vender a praticidade de uma cápsula sem gosto/cheiro."]
+      ],
+      competitors: [
+        ["HumanN SuperBeets", "Baseado em beterraba/nitrato, pó para misturar em água", "Gosto forte, exige preparo diário (não é cápsula simples), preço alto"],
+        ["Qunol (CoQ10)", "Ubiquinol de alta absorção, líder em CoQ10", "Sem claim específico de pressão arterial — posicionado mais para energia/coração em geral"],
+        ["Garlique", "Extrato de alho padronizado", "Odor característico (alho), associado a 'remédio de vó', imagem datada"],
+        ["Nature Made / Life Extension CoQ10", "Prateleira de farmácia, preço acessível", "Fórmula genérica, sem narrativa de mecanismo específico para pressão"]
+      ],
+      meds: [
+        ["Inibidores da ECA (ex. Lisinopril)", "Relaxam vasos sanguíneos bloqueando enzima que estreita vasos", "Tosse seca persistente, tontura, risco de hipercalemia", "ShieldCardio não causa esse efeito colateral respiratório característico"],
+        ["Betabloqueadores (ex. Metoprolol)", "Reduzem frequência cardíaca e força de contração", "Fadiga, extremidades frias, queda de libido", "ShieldCardio não interfere na frequência cardíaca nem na libido"],
+        ["Diuréticos tiazídicos (ex. Hidroclorotiazida)", "Eliminam sódio e água, reduzindo volume sanguíneo", "Micção frequente, desequilíbrio de eletrólitos, cãibras", "ShieldCardio não altera o equilíbrio hídrico/eletrolítico do corpo"],
+        ["Bloqueadores de canal de cálcio (ex. Anlodipino)", "Relaxam vasos sanguíneos bloqueando entrada de cálcio nas células", "Inchaço nos tornozelos, dor de cabeça, rubor facial", "ShieldCardio não causa retenção de líquido localizada nem os efeitos vasculares visíveis desses medicamentos"]
+      ]
+    }
   }
 };
 
@@ -664,6 +841,27 @@ function renderProduct(p){
   const formulaRows = p.formula.map(f => `<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join("");
   const avoidHtml = p.complianceAvoid.length ? p.complianceAvoid.map(x=>`<li>${x}</li>`).join("") : "<li>—</li>";
   const useHtml = p.complianceUse.length ? p.complianceUse.map(x=>`<li>${x}</li>`).join("") : "<li>—</li>";
+  const m = p.market;
+  const strengthHtml = m.strengths.map(s => `<li>${s}</li>`).join("");
+  const angleHtml = m.angles.map(a => `<div class="angle-card"><h5>${a[0]}</h5><p>${a[1]}</p></div>`).join("");
+  const compRows = m.competitors.map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join("");
+  const medRows = m.meds.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join("");
+  const marketHtml = `
+    <div class="section-title">Estudo de mercado</div>
+    <div class="card"><div class="label">Tamanho e dinâmica do mercado</div><p>${m.overview}</p></div>
+
+    <div class="section-sub">Pontos fortes de venda</div>
+    <ul class="strength-list">${strengthHtml}</ul>
+
+    <div class="section-sub">Ângulos a seguir</div>
+    <div class="angle-grid">${angleHtml}</div>
+
+    <div class="section-sub">Concorrentes diretos (suplementos)</div>
+    <table class="market-table"><tr><th>Marca</th><th>Posicionamento / preço</th><th>Ponto fraco a explorar</th></tr>${compRows}</table>
+
+    <div class="section-sub">Alternativas médicas / medicamentos comumente receitados</div>
+    <table class="market-table"><tr><th>Medicamento / classe</th><th>Como age</th><th>Efeitos colaterais comuns</th><th>Brecha para o natural</th></tr>${medRows}</table>
+  `;
 
   return `
     <div class="status-row">
@@ -691,6 +889,8 @@ function renderProduct(p){
       <p>${p.bestAngle}</p>
       <div class="hook-quote">${p.mainHook}</div>
     </div>
+
+    ${marketHtml}
 
     <div class="section-title">Ganchos (hooks)</div>
     <ul class="hooks-list">${hooksHtml}</ul>
