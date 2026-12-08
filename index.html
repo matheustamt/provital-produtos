@@ -188,6 +188,17 @@
   .market-table{margin-bottom:4px;}
   .market-table td,.market-table th{font-size:13px;}
 
+  .market-details{margin:26px 0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;}
+  .market-details > summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;font-size:14px;font-weight:800;color:var(--ink);user-select:none;}
+  .market-details > summary::-webkit-details-marker{display:none;}
+  .market-details > summary::after{content:"+";font-size:20px;font-weight:400;color:var(--muted);margin-left:auto;}
+  .market-details[open] > summary::after{content:"–";}
+  .market-details > summary:hover{background:#f9f8f4;}
+  .market-hint{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);}
+  .market-details[open] > summary{border-bottom:1px solid var(--line);}
+  .market-body{padding:20px;}
+  .market-body .section-title:first-child,.market-body .section-sub:first-child{margin-top:0;}
+
   /* CREATIVE / LINK LIBRARY */
   .lib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:4px;}
   @media (max-width:900px){.lib-grid{grid-template-columns:repeat(2,1fr);}}
@@ -310,7 +321,9 @@
           É a oferta original da ProVital, vendida hoje para saúde da próstata. Combina os <strong>5 ativos do Flow</strong> (bloqueador natural de DHT) com os <strong>6 micronutrientes do Shield</strong>. Esse é o estoque-mãe: sem mudar a fórmula ou a manipulação, ele deu origem aos 5 produtos ao lado — só muda a dor, o nome e o ângulo de comunicação.
         </div>
 
-        <div class="section-title">Estudo de mercado</div>
+        <details class="market-details">
+        <summary>📊 Estudo de mercado <span class="market-hint">clique para abrir</span></summary>
+        <div class="market-body">
         <div class="card"><div class="label">Tamanho e dinâmica do mercado</div><p>BPH (hiperplasia benigna da próstata) afeta ~50% dos homens na faixa dos 50 anos e ~90% aos 80 — é uma das queixas de saúde masculina mais recorrentes e com maior disposição a gastar, pois impacta sono, vida sexual e rotina diária. O mercado de suplementos para próstata é maduro e amplamente dominado por fórmulas de ingrediente único (saw palmetto isolado); fórmulas multi-ativo com dose documentada por ingrediente ainda são minoria.</p></div>
 
         <div class="section-sub">Pontos fortes de venda</div>
@@ -345,6 +358,8 @@
           <tr><td>Finasterida / Dutasterida — inibidores 5-ARI</td><td>Bloqueiam a conversão de testosterona em DHT, reduzindo o volume da próstata</td><td>Disfunção erétil, perda de libido, risco de síndrome pós-finasterida (PFS)</td><td>A fórmula usa inibição natural da 5-alfa-redutase, sem a mesma magnitude de efeito hormonal sistêmico documentado nesses fármacos</td></tr>
           <tr><td>RTU (ressecção transuretral da próstata) — cirurgia</td><td>Remove cirurgicamente o tecido que obstrui a uretra</td><td>Procedimento invasivo, risco de ejaculação retrógrada permanente, tempo de recuperação</td><td>Protocolo Flow + Shield é posicionado como o caminho a tentar antes de chegar à indicação cirúrgica</td></tr>
         </table>
+        </div>
+        </details>
 
         <div class="section-title">Fórmula combinada (11 ativos)</div>
         <table>
@@ -999,20 +1014,24 @@ function renderProduct(p, key){
   const compRows = m.competitors.map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join("");
   const medRows = m.meds.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join("");
   const marketHtml = `
-    <div class="section-title">Estudo de mercado</div>
-    <div class="card"><div class="label">Tamanho e dinâmica do mercado</div><p>${m.overview}</p></div>
+    <details class="market-details">
+      <summary>📊 Estudo de mercado <span class="market-hint">clique para abrir</span></summary>
+      <div class="market-body">
+        <div class="card"><div class="label">Tamanho e dinâmica do mercado</div><p>${m.overview}</p></div>
 
-    <div class="section-sub">Pontos fortes de venda</div>
-    <ul class="strength-list">${strengthHtml}</ul>
+        <div class="section-sub">Pontos fortes de venda</div>
+        <ul class="strength-list">${strengthHtml}</ul>
 
-    <div class="section-sub">Ângulos a seguir</div>
-    <div class="angle-grid">${angleHtml}</div>
+        <div class="section-sub">Ângulos a seguir</div>
+        <div class="angle-grid">${angleHtml}</div>
 
-    <div class="section-sub">Concorrentes diretos (suplementos)</div>
-    <table class="market-table"><tr><th>Marca</th><th>Posicionamento / preço</th><th>Ponto fraco a explorar</th></tr>${compRows}</table>
+        <div class="section-sub">Concorrentes diretos (suplementos)</div>
+        <table class="market-table"><tr><th>Marca</th><th>Posicionamento / preço</th><th>Ponto fraco a explorar</th></tr>${compRows}</table>
 
-    <div class="section-sub">Alternativas médicas / medicamentos comumente receitados</div>
-    <table class="market-table"><tr><th>Medicamento / classe</th><th>Como age</th><th>Efeitos colaterais comuns</th><th>Brecha para o natural</th></tr>${medRows}</table>
+        <div class="section-sub">Alternativas médicas / medicamentos comumente receitados</div>
+        <table class="market-table"><tr><th>Medicamento / classe</th><th>Como age</th><th>Efeitos colaterais comuns</th><th>Brecha para o natural</th></tr>${medRows}</table>
+      </div>
+    </details>
   `;
 
   return `
