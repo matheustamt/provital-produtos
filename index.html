@@ -188,6 +188,12 @@
   .offer-label{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:12px;display:block;}
   .offer-field{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:6px;font-size:13px;line-height:1.45;font-family:inherit;background:var(--surface-2);color:var(--ink);resize:none;overflow:hidden;}
   .offer-field:focus{outline:2px solid var(--accent);background:var(--surface);}
+  .quick-links{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
+  .quick-links-head{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:7px;}
+  .quick-links-row{display:flex;flex-wrap:wrap;gap:6px;}
+  .quick-link-chip{display:inline-flex;align-items:center;gap:5px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(154,165,255,.1);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11.5px;color:var(--accent);text-decoration:none;transition:.15s;}
+  .quick-link-chip:hover{background:rgba(154,165,255,.2);}
+  .quick-links-empty{font-size:11.5px;color:var(--muted);margin:0;}
   .dash-note{font-size:12.5px;color:var(--muted);margin:0;}
   .dash-reset{background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:0;}
 
@@ -831,6 +837,14 @@ function renderDashboard(){
   document.getElementById("dash-grid").innerHTML = items.map(item => {
     const s = dashState[item.id];
     const hidden = (dashFilter !== "all" && s.status !== dashFilter) ? "is-hidden" : "";
+    const assets = assetState[item.id] || {};
+    const folderChips = CREATIVE_CATEGORIES.filter(cat => assets[cat.key]).map(cat =>
+      `<a class="quick-link-chip" href="${escapeAttr(assets[cat.key])}" target="_blank" rel="noopener" title="${cat.label}">📁 ${cat.label}</a>`
+    ).join("");
+    const extraChips = (assets.links || []).filter(l => l.url).map(l =>
+      `<a class="quick-link-chip" href="${escapeAttr(l.url)}" target="_blank" rel="noopener" title="${escapeAttr(l.title || l.url)}">🔗 ${l.title || "Link"}</a>`
+    ).join("");
+    const chips = folderChips + extraChips;
     return `
       <div class="dash-card ${item.group} ${hidden}" data-goto="${item.id}">
         <div class="top-row">
@@ -842,6 +856,10 @@ function renderDashboard(){
         </div>
         <span class="offer-label">Oferta em uso</span>
         <textarea class="offer-field" rows="1" data-dash-offer="${item.id}">${s.offer}</textarea>
+        <div class="quick-links">
+          <div class="quick-links-head">Links rápidos</div>
+          ${chips ? `<div class="quick-links-row">${chips}</div>` : `<p class="quick-links-empty">Nenhum link cadastrado ainda — abra a oferta para adicionar.</p>`}
+        </div>
       </div>
     `;
   }).join("");
@@ -879,7 +897,7 @@ function renderDashboard(){
 
   document.querySelectorAll(".dash-card").forEach(card => {
     card.addEventListener("click", (e) => {
-      if(e.target.closest("[data-dash-status]") || e.target.closest("[data-dash-offer]")) return;
+      if(e.target.closest("[data-dash-status]") || e.target.closest("[data-dash-offer]") || e.target.closest(".quick-link-chip")) return;
       showPage(card.getAttribute("data-goto"));
     });
   });
@@ -891,8 +909,6 @@ document.getElementById("dash-reset").addEventListener("click", () => {
   dashFilter = "all";
   renderDashboard();
 });
-
-renderDashboard();
 
 /* CREATIVE / LINK LIBRARY */
 const ASSET_PRODUCT_IDS = ["flagship", "crownflow", "nightflow", "wintershield", "vitalshield", "shieldcardio"];
@@ -931,6 +947,8 @@ function saveAssetState(){
 }
 
 let assetState = loadAssetState();
+
+renderDashboard();
 
 function renderAssetLibrary(id){
   const container = document.getElementById("asset-lib-" + id);
@@ -1159,6 +1177,7 @@ function showPage(id){
   if(navItem) navItem.classList.add("active");
   const crumb = document.getElementById("crumb");
   crumb.textContent = crumbs[id] || (PRODUCTS[id] ? PRODUCTS[id].crumb : id);
+  if(id === "overview") renderDashboard();
   window.scrollTo(0,0);
 }
 
