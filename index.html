@@ -187,6 +187,29 @@
   .angle-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.45;}
   .market-table{margin-bottom:4px;}
   .market-table td,.market-table th{font-size:13px;}
+
+  /* CREATIVE / LINK LIBRARY */
+  .lib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:4px;}
+  @media (max-width:900px){.lib-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.lib-grid{grid-template-columns:1fr;}}
+  .lib-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;}
+  .lib-card-head{display:flex;align-items:center;gap:8px;}
+  .lib-card-head h5{margin:0;font-size:13px;}
+  .lib-icon{font-size:16px;}
+  .lib-url-field{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12.5px;font-family:inherit;background:#f9f8f4;color:#2b3550;}
+  .lib-url-field:focus{outline:2px solid var(--navy);background:#fff;}
+  .lib-open-btn{font-size:12px;font-weight:700;color:var(--navy);text-decoration:none;}
+  .lib-open-btn.is-disabled{color:var(--muted);pointer-events:none;}
+
+  .link-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+  .link-row{display:grid;grid-template-columns:1fr 2fr auto auto;gap:8px;align-items:center;}
+  @media (max-width:720px){.link-row{grid-template-columns:1fr;}}
+  .link-title-field,.link-url-field{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;background:#f9f8f4;color:#2b3550;}
+  .link-title-field:focus,.link-url-field:focus{outline:2px solid var(--navy);background:#fff;}
+  .link-open-btn{font-size:12px;font-weight:700;color:var(--navy);text-decoration:none;white-space:nowrap;}
+  .link-open-btn.is-disabled{color:var(--muted);pointer-events:none;}
+  .link-del-btn{background:none;border:none;color:var(--danger);font-size:17px;line-height:1;cursor:pointer;padding:0 6px;}
+  .link-add-btn{background:none;border:1px dashed var(--line);border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:700;color:var(--navy);cursor:pointer;}
 </style>
 </head>
 <body>
@@ -347,6 +370,8 @@
           <div class="spinoff-card shield" data-goto="wintershield"><div class="tag">Shield</div><h4>WinterShield</h4><p>Imunidade (sazonal)</p></div>
           <div class="spinoff-card shield" data-goto="shieldcardio"><div class="tag">Shield</div><h4>ShieldCardio</h4><p>Pressão e circulação</p></div>
         </div>
+
+        <div id="asset-lib-flagship"></div>
       </section>
 
       <!-- FLOW HAIR -->
@@ -833,7 +858,134 @@ document.getElementById("dash-reset").addEventListener("click", () => {
 
 renderDashboard();
 
-function renderProduct(p){
+/* CREATIVE / LINK LIBRARY */
+const ASSET_PRODUCT_IDS = ["flagship", "crownflow", "nightflow", "wintershield", "vitalshield", "shieldcardio"];
+const CREATIVE_CATEGORIES = [
+  { key: "videoAds", label: "ADS em vídeo" },
+  { key: "nativeAds", label: "ADS Native" },
+  { key: "taboola", label: "Advertoriais Taboola" },
+  { key: "facebook", label: "Advertoriais Facebook" }
+];
+const ASSET_KEY = "provital_assets_v1";
+let linkIdCounter = 0;
+
+function escapeAttr(str){
+  return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+function loadAssetState(){
+  let saved = {};
+  try{ saved = JSON.parse(localStorage.getItem(ASSET_KEY)) || {}; }catch(e){ saved = {}; }
+  const state = {};
+  ASSET_PRODUCT_IDS.forEach(id => {
+    const s = saved[id] || {};
+    state[id] = {
+      videoAds: s.videoAds || "",
+      nativeAds: s.nativeAds || "",
+      taboola: s.taboola || "",
+      facebook: s.facebook || "",
+      links: Array.isArray(s.links) ? s.links : []
+    };
+  });
+  return state;
+}
+
+function saveAssetState(){
+  localStorage.setItem(ASSET_KEY, JSON.stringify(assetState));
+}
+
+let assetState = loadAssetState();
+
+function renderAssetLibrary(id){
+  const container = document.getElementById("asset-lib-" + id);
+  if(!container) return;
+  const s = assetState[id];
+
+  const foldersHtml = CREATIVE_CATEGORIES.map(cat => {
+    const url = s[cat.key];
+    return `
+      <div class="lib-card">
+        <div class="lib-card-head"><span class="lib-icon">📁</span><h5>${cat.label}</h5></div>
+        <input type="url" class="lib-url-field" placeholder="Colar link da pasta do Drive..." data-lib-product="${id}" data-lib-cat="${cat.key}" value="${escapeAttr(url)}">
+        <a class="lib-open-btn ${url ? "" : "is-disabled"}" href="${url ? escapeAttr(url) : "#"}" target="_blank" rel="noopener">Abrir pasta →</a>
+      </div>
+    `;
+  }).join("");
+
+  const linksHtml = s.links.length ? s.links.map(l => `
+    <div class="link-row">
+      <input class="link-title-field" placeholder="Nome (ex: ADV Listicle 5)" data-link-title="${l.id}" value="${escapeAttr(l.title)}">
+      <input class="link-url-field" placeholder="https://..." data-link-url="${l.id}" value="${escapeAttr(l.url)}">
+      <a class="link-open-btn ${l.url ? "" : "is-disabled"}" href="${l.url ? escapeAttr(l.url) : "#"}" target="_blank" rel="noopener">Abrir ↗</a>
+      <button class="link-del-btn" data-link-del="${l.id}" title="Remover">×</button>
+    </div>
+  `).join("") : `<p class="dash-note" style="margin:0;">Nenhum link adicionado ainda.</p>`;
+
+  container.innerHTML = `
+    <div class="section-title">Biblioteca de criativos e links</div>
+    <p class="dash-note">Cole aqui o link da pasta do Drive de cada categoria e os links individuais de página/advertorial. Tudo salva automaticamente neste navegador.</p>
+    <div class="lib-grid">${foldersHtml}</div>
+    <div class="section-sub">Links individuais (páginas e advertoriais)</div>
+    <div class="link-list" data-link-list="${id}">${linksHtml}</div>
+    <button class="link-add-btn" data-link-add="${id}">+ adicionar link</button>
+  `;
+
+  container.querySelectorAll("[data-lib-product]").forEach(field => {
+    field.addEventListener("input", () => {
+      const cat = field.getAttribute("data-lib-cat");
+      assetState[id][cat] = field.value;
+      saveAssetState();
+      const openBtn = field.nextElementSibling;
+      if(openBtn && openBtn.classList.contains("lib-open-btn")){
+        if(field.value){ openBtn.href = field.value; openBtn.classList.remove("is-disabled"); }
+        else { openBtn.href = "#"; openBtn.classList.add("is-disabled"); }
+      }
+    });
+  });
+
+  container.querySelectorAll("[data-link-title]").forEach(field => {
+    field.addEventListener("input", () => {
+      const linkId = field.getAttribute("data-link-title");
+      const link = s.links.find(l => l.id === linkId);
+      if(link){ link.title = field.value; saveAssetState(); }
+    });
+  });
+
+  container.querySelectorAll("[data-link-url]").forEach(field => {
+    field.addEventListener("input", () => {
+      const linkId = field.getAttribute("data-link-url");
+      const link = s.links.find(l => l.id === linkId);
+      if(link){ link.url = field.value; saveAssetState(); }
+      const openBtn = field.nextElementSibling;
+      if(openBtn && openBtn.classList.contains("link-open-btn")){
+        if(field.value){ openBtn.href = field.value; openBtn.classList.remove("is-disabled"); }
+        else { openBtn.href = "#"; openBtn.classList.add("is-disabled"); }
+      }
+    });
+  });
+
+  container.querySelectorAll("[data-link-del]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const linkId = btn.getAttribute("data-link-del");
+      assetState[id].links = assetState[id].links.filter(l => l.id !== linkId);
+      saveAssetState();
+      renderAssetLibrary(id);
+    });
+  });
+
+  const addBtn = container.querySelector("[data-link-add]");
+  if(addBtn){
+    addBtn.addEventListener("click", () => {
+      assetState[id].links.push({ id: "link-" + Date.now() + "-" + (linkIdCounter++), title: "", url: "" });
+      saveAssetState();
+      renderAssetLibrary(id);
+    });
+  }
+}
+
+ASSET_PRODUCT_IDS.forEach(id => renderAssetLibrary(id));
+
+function renderProduct(p, key){
   const groupClass = p.group === "flow" ? "flow" : "";
   const statusChips = p.status.map(s => `<span class="chip ${s[0]}">${s[1]}</span>`).join("");
   const hooksHtml = p.hooks.map(h => `<li>${h[1]}<span class="meta">${h[0]}</span></li>`).join("");
@@ -913,11 +1065,13 @@ function renderProduct(p){
       <div class="compliance-box no"><div class="ttl">Não escrever</div><ul>${avoidHtml}</ul></div>
       <div class="compliance-box yes"><div class="ttl">Escrever</div><ul>${useHtml}</ul></div>
     </div>
+
+    <div id="asset-lib-${key}"></div>
   `;
 }
 
 Object.keys(PRODUCTS).forEach(key => {
-  document.getElementById("page-" + key).innerHTML = renderProduct(PRODUCTS[key]);
+  document.getElementById("page-" + key).innerHTML = renderProduct(PRODUCTS[key], key);
 });
 
 const crumbs = {
