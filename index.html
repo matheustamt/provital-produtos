@@ -1004,8 +1004,6 @@ function renderAssetLibrary(id){
   }
 }
 
-ASSET_PRODUCT_IDS.forEach(id => renderAssetLibrary(id));
-
 function renderProduct(p, key){
   const groupClass = p.group === "flow" ? "flow" : "";
   const statusChips = p.status.map(s => `<span class="chip ${s[0]}">${s[1]}</span>`).join("");
@@ -1098,6 +1096,8 @@ function renderProduct(p, key){
 Object.keys(PRODUCTS).forEach(key => {
   document.getElementById("page-" + key).innerHTML = renderProduct(PRODUCTS[key], key);
 });
+
+ASSET_PRODUCT_IDS.forEach(id => renderAssetLibrary(id));
 
 const crumbs = {
   overview: "Estratégia / Visão Geral",
