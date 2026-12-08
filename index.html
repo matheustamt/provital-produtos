@@ -126,6 +126,38 @@
   .discard-card .tag{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--shield-bg);opacity:.8;margin-bottom:6px;}
   .discard-card h4{margin:0 0 10px;font-size:18px;}
   .discard-card p{margin:0;font-size:14.5px;line-height:1.6;color:#dbe4f2;}
+
+  /* DASHBOARD */
+  .dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;}
+  @media (max-width:600px){.dash-stats{grid-template-columns:1fr;}}
+  .dash-stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;}
+  .dash-stat .num{font-size:28px;font-weight:800;line-height:1;}
+  .dash-stat .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:800;margin-top:6px;}
+  .dash-stat.ativo .num{color:var(--ok);}
+  .dash-stat.planejado .num{color:var(--shield);}
+  .dash-stat.pausado .num{color:var(--muted);}
+
+  .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:720px){.dash-grid{grid-template-columns:1fr;}}
+  .dash-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;cursor:pointer;transition:.15s;}
+  .dash-card:hover{border-color:var(--navy);}
+  .dash-card .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .dash-card h4{margin:0;font-size:16px;}
+  .dash-card .grp{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-top:3px;}
+  .dash-card.flow .grp{color:var(--flow);}
+  .dash-card.shield .grp{color:var(--shield);}
+  .dash-card.flagship .grp{color:var(--navy);}
+
+  .status-pill{border:none;font-size:11px;font-weight:800;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;text-transform:uppercase;letter-spacing:.3px;flex:0 0 auto;}
+  .status-pill.ativo{background:#1f7a67;color:#fff;}
+  .status-pill.pausado{background:#eceae3;color:var(--muted);}
+  .status-pill.planejado{background:var(--shield-bg);color:var(--shield);}
+
+  .offer-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:12px;display:block;}
+  .offer-field{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13.5px;font-family:inherit;background:#f9f8f4;color:#2b3550;resize:none;}
+  .offer-field:focus{outline:2px solid var(--navy);background:#fff;}
+  .dash-note{font-size:12.5px;color:var(--muted);margin:10px 0 0;}
+  .dash-reset{background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:0;margin-top:4px;}
 </style>
 </head>
 <body>
@@ -165,6 +197,12 @@
       <section class="page active" id="page-overview">
         <h1>De 1 oferta para 6: mesmo estoque, públicos novos</h1>
         <p class="subtitle">Flow e Shield continuam sendo a mesma formulação. O que muda é o ângulo, o nome e a dor que a gente escolhe atacar em cada página.</p>
+
+        <div class="section-title">Dashboard de ofertas</div>
+        <p class="dash-note">Clique no selo de status de cada produto para alternar entre Ativo / Planejado / Pausado. Clique no campo de texto para editar a oferta em uso. Tudo é salvo automaticamente neste navegador.</p>
+        <div class="dash-stats" id="dash-stats"></div>
+        <div class="dash-grid" id="dash-grid"></div>
+        <button class="dash-reset" id="dash-reset">Restaurar valores padrão do dashboard</button>
 
         <div class="overview-box">
           A ProVital hoje vende <strong>um único protocolo</strong> (Flow + Shield) para saúde da próstata. Esse mesmo estoque sustenta mais <strong>5 produtos novos</strong> — sem mudar a manipulação — porque os ativos de cada fórmula têm mecanismos que servem a outras dores. Cada "produto novo" é, na prática, uma página de vendas e um nome diferentes para a mesma cápsula.
@@ -466,6 +504,104 @@ const PRODUCTS = {
     complianceUse: ["“Supports healthy blood pressure within normal range”"]
   }
 };
+
+const DASHBOARD_ITEMS = [
+  { id: "flagship", name: "Protocolo Flow + Shield", group: "flagship", groupLabel: "Flagship", defaultStatus: "ativo", defaultOffer: "Oferta atual — protocolo combinado para saúde da próstata." },
+  { id: "flow-hair", name: "Flow Hair", group: "flow", groupLabel: "Flow", defaultStatus: "planejado", defaultOffer: "Kits de 3 e 6 meses, alinhando expectativa com o prazo real de resultado." },
+  { id: "flow-sleep", name: "Flow Sleep", group: "flow", groupLabel: "Flow", defaultStatus: "planejado", defaultOffer: "Ainda não definida." },
+  { id: "shield-immune", name: "Shield Immune", group: "shield", groupLabel: "Shield", defaultStatus: "planejado", defaultOffer: "Sazonal — escalar mídia de outubro a março." },
+  { id: "shield-vitality", name: "Shield Vitality", group: "shield", groupLabel: "Shield", defaultStatus: "planejado", defaultOffer: "Porta de entrada para upsell do funil de disfunção erétil (Veo)." },
+  { id: "shield-heart", name: "Shield Heart", group: "shield", groupLabel: "Shield", defaultStatus: "planejado", defaultOffer: "Ainda não definida." }
+];
+
+const STATUS_CYCLE = ["ativo", "planejado", "pausado"];
+const STATUS_LABEL = { ativo: "Ativo", planejado: "Planejado", pausado: "Pausado" };
+const DASH_KEY = "provital_dashboard_v1";
+
+function loadDashState(){
+  let saved = {};
+  try{ saved = JSON.parse(localStorage.getItem(DASH_KEY)) || {}; }catch(e){ saved = {}; }
+  const state = {};
+  DASHBOARD_ITEMS.forEach(item => {
+    state[item.id] = {
+      status: (saved[item.id] && saved[item.id].status) || item.defaultStatus,
+      offer: (saved[item.id] && typeof saved[item.id].offer === "string") ? saved[item.id].offer : item.defaultOffer
+    };
+  });
+  return state;
+}
+
+function saveDashState(state){
+  localStorage.setItem(DASH_KEY, JSON.stringify(state));
+}
+
+let dashState = loadDashState();
+
+function renderDashboard(){
+  const counts = { ativo: 0, planejado: 0, pausado: 0 };
+  DASHBOARD_ITEMS.forEach(item => counts[dashState[item.id].status]++);
+
+  document.getElementById("dash-stats").innerHTML = `
+    <div class="dash-stat ativo"><div class="num">${counts.ativo}</div><div class="lbl">Ativos</div></div>
+    <div class="dash-stat planejado"><div class="num">${counts.planejado}</div><div class="lbl">Planejados</div></div>
+    <div class="dash-stat pausado"><div class="num">${counts.pausado}</div><div class="lbl">Pausados</div></div>
+  `;
+
+  document.getElementById("dash-grid").innerHTML = DASHBOARD_ITEMS.map(item => {
+    const s = dashState[item.id];
+    return `
+      <div class="dash-card ${item.group}" data-goto="${item.id}">
+        <div class="top-row">
+          <div>
+            <h4>${item.name}</h4>
+            <div class="grp">${item.groupLabel}</div>
+          </div>
+          <button class="status-pill ${s.status}" data-dash-status="${item.id}">${STATUS_LABEL[s.status]}</button>
+        </div>
+        <span class="offer-label">Oferta em uso</span>
+        <textarea class="offer-field" rows="2" data-dash-offer="${item.id}">${s.offer}</textarea>
+      </div>
+    `;
+  }).join("");
+
+  document.querySelectorAll("[data-dash-status]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const id = btn.getAttribute("data-dash-status");
+      const cur = dashState[id].status;
+      const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(cur) + 1) % STATUS_CYCLE.length];
+      dashState[id].status = next;
+      saveDashState(dashState);
+      renderDashboard();
+    });
+  });
+
+  document.querySelectorAll("[data-dash-offer]").forEach(field => {
+    field.addEventListener("click", (e) => e.stopPropagation());
+    field.addEventListener("input", () => {
+      const id = field.getAttribute("data-dash-offer");
+      dashState[id].offer = field.value;
+      saveDashState(dashState);
+    });
+  });
+
+  document.querySelectorAll(".dash-card").forEach(card => {
+    card.addEventListener("click", (e) => {
+      if(e.target.closest("[data-dash-status]") || e.target.closest("[data-dash-offer]")) return;
+      const id = card.getAttribute("data-goto");
+      if(id === "flagship") showPage("flagship");
+      else showPage(id);
+    });
+  });
+}
+
+document.getElementById("dash-reset").addEventListener("click", () => {
+  localStorage.removeItem(DASH_KEY);
+  dashState = loadDashState();
+  renderDashboard();
+});
+
+renderDashboard();
 
 function renderProduct(p){
   const groupClass = p.group === "flow" ? "flow" : "";
