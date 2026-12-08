@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProVital — Mapa de Produtos (Flow &amp; Shield)</title>
+<style>
+  :root{
+    --navy:#11213f;
+    --navy-2:#0c1830;
+    --flow:#1f7a67;
+    --flow-bg:#e7f3f0;
+    --shield:#c98a2e;
+    --shield-bg:#faf1e2;
+    --cream:#f7f5f0;
+    --ink:#1b2436;
+    --muted:#6b7280;
+    --line:#e6e3dc;
+    --danger:#b0433a;
+    --ok:#1f7a67;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);}
+  a{color:inherit;}
+
+  .app{display:flex;min-height:100vh;}
+
+  /* SIDEBAR */
+  .sidebar{width:280px;flex:0 0 280px;background:var(--navy);color:#fff;padding:24px 0;position:sticky;top:0;height:100vh;overflow-y:auto;}
+  .brand{padding:0 20px 20px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:12px;}
+  .brand .name{font-size:18px;font-weight:800;letter-spacing:.3px;}
+  .brand .tag{font-size:12px;color:#9fb0c9;margin-top:4px;}
+  .nav-group{padding:10px 20px 4px;font-size:11px;letter-spacing:1px;color:#8fa0bd;font-weight:700;text-transform:uppercase;margin-top:10px;}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;font-size:14px;color:#dbe4f2;border-left:3px solid transparent;transition:.15s;}
+  .nav-item:hover{background:rgba(255,255,255,.06);}
+  .nav-item.active{background:rgba(255,255,255,.08);border-left-color:#fff;color:#fff;font-weight:600;}
+  .nav-item .dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;}
+  .dot.flow{background:var(--flow);}
+  .dot.shield{background:var(--shield);}
+  .dot.neutral{background:#9fb0c9;}
+  .nav-item .badge{margin-left:auto;font-size:10px;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.1);color:#cfd8e8;}
+
+  /* MAIN */
+  .main{flex:1;min-width:0;}
+  .topbar{position:sticky;top:0;background:var(--cream);border-bottom:1px solid var(--line);padding:16px 40px;z-index:5;}
+  .topbar .crumb{font-size:12px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;font-weight:700;}
+  .content{padding:30px 40px 80px;max-width:980px;}
+  .page{display:none;}
+  .page.active{display:block;animation:fade .2s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+  h1{font-size:32px;margin:0 0 6px;letter-spacing:-.5px;}
+  .subtitle{font-size:17px;color:var(--muted);margin:0 0 20px;}
+  .status-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+  .chip{font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;}
+  .chip.flow{background:var(--flow-bg);color:var(--flow);}
+  .chip.shield{background:var(--shield-bg);color:var(--shield);}
+  .chip.neutral{background:#eceae3;color:var(--muted);}
+  .chip.priority-alta{background:#1f7a67;color:#fff;}
+  .chip.priority-media{background:#eceae3;color:var(--ink);}
+  .chip.ready{background:#e7f3f0;color:var(--ok);}
+  .chip.adjust{background:#faf1e2;color:var(--shield);}
+
+  .overview-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:26px;font-size:15.5px;line-height:1.6;color:#2b3550;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px;}
+  @media (max-width:720px){.grid-2{grid-template-columns:1fr;}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;}
+  .card .label{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  .card p{margin:0;font-size:15px;line-height:1.55;}
+  .card.accent-left{border-left:4px solid var(--shield);}
+  .card.accent-left.flow{border-left-color:var(--flow);}
+
+  .callout{background:var(--navy);color:#fff;border-radius:14px;padding:24px 26px;margin-bottom:26px;}
+  .callout .label{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#9fd9c9;margin-bottom:10px;}
+  .callout p{margin:0 0 10px;font-size:15.5px;line-height:1.6;color:#e7edf7;}
+  .callout .hook-quote{font-size:18px;font-weight:700;font-style:italic;color:#fff;margin-top:12px;}
+
+  .section-title{font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:30px 0 14px;display:flex;align-items:center;gap:10px;}
+  .section-title::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  .hooks-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .hooks-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:15px;font-style:italic;font-weight:600;color:#1b2436;}
+  .hooks-list li .meta{display:block;font-size:11px;font-weight:700;font-style:normal;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:6px;}
+
+  .obj{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:10px;}
+  .obj .q{font-weight:700;font-size:14.5px;color:var(--danger);margin-bottom:6px;}
+  .obj .q::before{content:"Objeção: ";font-weight:800;}
+  .obj .a{font-size:14.5px;line-height:1.55;color:#2b3550;}
+  .obj .a::before{content:"Resposta: ";font-weight:700;color:var(--ok);}
+
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  th,td{text-align:left;padding:11px 16px;font-size:14px;border-bottom:1px solid var(--line);}
+  th{background:#eeece6;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:800;}
+  tr:last-child td{border-bottom:none;}
+
+  .dose-note{font-size:13.5px;color:var(--muted);margin-top:10px;padding:12px 14px;background:#f2f0e9;border-radius:8px;}
+
+  .compliance-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px;}
+  @media (max-width:720px){.compliance-grid{grid-template-columns:1fr;}}
+  .compliance-box{border-radius:10px;padding:16px 18px;}
+  .compliance-box.no{background:#fdeceb;border:1px solid #f0c9c4;}
+  .compliance-box.yes{background:var(--flow-bg);border:1px solid #bfe0d7;}
+  .compliance-box .ttl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+  .compliance-box.no .ttl{color:var(--danger);}
+  .compliance-box.yes .ttl{color:var(--flow);}
+  .compliance-box ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7;}
+
+  .spinoff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px;}
+  @media (max-width:900px){.spinoff-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.spinoff-grid{grid-template-columns:1fr;}}
+  .spinoff-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;transition:.15s;}
+  .spinoff-card:hover{border-color:var(--navy);transform:translateY(-2px);}
+  .spinoff-card .tag{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;}
+  .spinoff-card.flow .tag{color:var(--flow);}
+  .spinoff-card.shield .tag{color:var(--shield);}
+  .spinoff-card h4{margin:0 0 6px;font-size:16px;}
+  .spinoff-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.4;}
+
+  .ol-steps{padding-left:20px;font-size:15.5px;line-height:1.9;}
+  .ol-steps li{margin-bottom:4px;}
+
+  .discard-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:720px){.discard-grid{grid-template-columns:1fr;}}
+  .discard-card{background:var(--navy);color:#fff;border-radius:14px;padding:20px 22px;}
+  .discard-card .tag{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--shield-bg);opacity:.8;margin-bottom:6px;}
+  .discard-card h4{margin:0 0 10px;font-size:18px;}
+  .discard-card p{margin:0;font-size:14.5px;line-height:1.6;color:#dbe4f2;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="name">ProVital</div>
+      <div class="tag">Mapa de Produtos · Flow &amp; Shield</div>
+    </div>
+
+    <div class="nav-group">Estratégia</div>
+    <div class="nav-item active" data-page="overview"><span class="dot neutral"></span> Visão Geral</div>
+
+    <div class="nav-group">Flagship</div>
+    <div class="nav-item" data-page="flagship"><span class="dot neutral"></span> Flow + Shield (Próstata)</div>
+
+    <div class="nav-group">Flow · novos ângulos</div>
+    <div class="nav-item" data-page="flow-hair"><span class="dot flow"></span> Flow Hair <span class="badge">prioridade alta</span></div>
+    <div class="nav-item" data-page="flow-sleep"><span class="dot flow"></span> Flow Sleep</div>
+
+    <div class="nav-group">Shield · novos ângulos</div>
+    <div class="nav-item" data-page="shield-immune"><span class="dot shield"></span> Shield Immune</div>
+    <div class="nav-item" data-page="shield-vitality"><span class="dot shield"></span> Shield Vitality</div>
+    <div class="nav-item" data-page="shield-heart"><span class="dot shield"></span> Shield Heart</div>
+
+    <div class="nav-group">Referência</div>
+    <div class="nav-item" data-page="discarded"><span class="dot neutral"></span> Ângulos descartados</div>
+    <div class="nav-item" data-page="compliance"><span class="dot neutral"></span> Regras de compliance</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar"><div class="crumb" id="crumb">Estratégia / Visão Geral</div></div>
+    <div class="content">
+
+      <!-- OVERVIEW -->
+      <section class="page active" id="page-overview">
+        <h1>De 1 oferta para 6: mesmo estoque, públicos novos</h1>
+        <p class="subtitle">Flow e Shield continuam sendo a mesma formulação. O que muda é o ângulo, o nome e a dor que a gente escolhe atacar em cada página.</p>
+
+        <div class="overview-box">
+          A ProVital hoje vende <strong>um único protocolo</strong> (Flow + Shield) para saúde da próstata. Esse mesmo estoque sustenta mais <strong>5 produtos novos</strong> — sem mudar a manipulação — porque os ativos de cada fórmula têm mecanismos que servem a outras dores. Cada "produto novo" é, na prática, uma página de vendas e um nome diferentes para a mesma cápsula.
+        </div>
+
+        <div class="grid-2">
+          <div class="card accent-left flow">
+            <div class="label">Flow sozinho · 2 produtos</div>
+            <p><strong>Flow Hair</strong> — queda de cabelo masculina<br><strong>Flow Sleep</strong> — dormir sem acordar para urinar</p>
+          </div>
+          <div class="card accent-left">
+            <div class="label">Shield sozinho · 3 produtos</div>
+            <p><strong>Shield Vitality</strong> — testosterona e energia<br><strong>Shield Immune</strong> — imunidade (sazonal)<br><strong>Shield Heart</strong> — pressão e circulação</p>
+          </div>
+        </div>
+
+        <p style="font-size:13.5px;color:var(--muted);margin:-8px 0 26px;">Outros 2 ângulos foram analisados e descartados: bexiga feminina (Flow) e articulações (Shield) — veja o porquê na aba <em>Ângulos descartados</em>. Os nomes dos produtos são sugestões de trabalho.</p>
+
+        <div class="section-title">Ordem sugerida de lançamento</div>
+        <table>
+          <tr><th>#</th><th>Produto</th><th>Ângulo</th><th>Evidência</th><th>Fórmula</th></tr>
+          <tr><td>1</td><td>Flow Hair</td><td>Queda de cabelo / DHT</td><td>Alta</td><td style="color:var(--ok);font-weight:700;">Pronta</td></tr>
+          <tr><td>2</td><td>Flow Sleep</td><td>Acordar à noite para urinar</td><td>Média</td><td style="color:var(--ok);font-weight:700;">Pronta</td></tr>
+          <tr><td>3</td><td>Shield Immune</td><td>Imunidade</td><td>Média</td><td style="color:var(--ok);font-weight:700;">Pronta</td></tr>
+          <tr><td>4</td><td>Shield Vitality</td><td>Testosterona e energia</td><td>Média</td><td style="color:var(--shield);font-weight:700;">Ajustar boro</td></tr>
+          <tr><td>5</td><td>Shield Heart</td><td>Pressão e coração</td><td>Média</td><td style="color:var(--shield);font-weight:700;">Ajustar quercetina e licopeno</td></tr>
+        </table>
+        <p class="dose-note">Critério de ordenação: força da evidência científica, fórmula pronta para usar e risco de compliance.</p>
+
+        <div class="section-title">O que fazer agora</div>
+        <ol class="ol-steps">
+          <li>Validar o <strong>Flow Hair</strong>: criativos e landing page com a fórmula atual.</li>
+          <li>Testar o ângulo de <strong>sono</strong> dentro da oferta atual do Flow.</li>
+          <li>Ajustar <strong>boro, quercetina e licopeno</strong> no Shield.</li>
+          <li>Lançar <strong>Shield Immune</strong> na janela de inverno.</li>
+          <li>Revisão de <strong>compliance</strong> antes de cada lançamento.</li>
+        </ol>
+      </section>
+
+      <!-- FLAGSHIP -->
+      <section class="page" id="page-flagship">
+        <div class="status-row"><span class="chip neutral">Oferta atual</span><span class="chip neutral">Flagship</span></div>
+        <h1>Protocolo Flow + Shield</h1>
+        <p class="subtitle">Saúde da próstata — o produto que originou todo o resto</p>
+
+        <div class="overview-box">
+          É a oferta original da ProVital, vendida hoje para saúde da próstata. Combina os <strong>5 ativos do Flow</strong> (bloqueador natural de DHT) com os <strong>6 micronutrientes do Shield</strong>. Esse é o estoque-mãe: sem mudar a fórmula ou a manipulação, ele deu origem aos 5 produtos ao lado — só muda a dor, o nome e o ângulo de comunicação.
+        </div>
+
+        <div class="section-title">Fórmula combinada (11 ativos)</div>
+        <table>
+          <tr><th>Ativo</th><th>Dose</th><th>Origem</th></tr>
+          <tr><td>Saw Palmetto CO2</td><td>320 mg</td><td>Flow</td></tr>
+          <tr><td>Pumpkin Seed Oil</td><td>400 mg</td><td>Flow</td></tr>
+          <tr><td>Beta-Sitosterol</td><td>200 mg</td><td>Flow</td></tr>
+          <tr><td>Nettle Root</td><td>180 mg</td><td>Flow</td></tr>
+          <tr><td>Pygeum africanum</td><td>140 mg</td><td>Flow</td></tr>
+          <tr><td>Zinco bisglicinato</td><td>20 mg</td><td>Shield</td></tr>
+          <tr><td>Quercetina</td><td>400 mg</td><td>Shield</td></tr>
+          <tr><td>Licopeno</td><td>12 mg</td><td>Shield</td></tr>
+          <tr><td>Vitamina D3</td><td>2.000 IU</td><td>Shield</td></tr>
+          <tr><td>Boro</td><td>3 mg</td><td>Shield</td></tr>
+          <tr><td>Cobre</td><td>1 mg</td><td>Shield</td></tr>
+        </table>
+
+        <div class="section-title">Esse mesmo estoque virou 5 ofertas novas</div>
+        <div class="spinoff-grid">
+          <div class="spinoff-card flow" data-goto="flow-hair"><div class="tag">Flow</div><h4>Flow Hair</h4><p>Queda de cabelo masculina</p></div>
+          <div class="spinoff-card flow" data-goto="flow-sleep"><div class="tag">Flow</div><h4>Flow Sleep</h4><p>Dormir a noite inteira</p></div>
+          <div class="spinoff-card shield" data-goto="shield-vitality"><div class="tag">Shield</div><h4>Shield Vitality</h4><p>Testosterona e energia</p></div>
+          <div class="spinoff-card shield" data-goto="shield-immune"><div class="tag">Shield</div><h4>Shield Immune</h4><p>Imunidade (sazonal)</p></div>
+          <div class="spinoff-card shield" data-goto="shield-heart"><div class="tag">Shield</div><h4>Shield Heart</h4><p>Pressão e circulação</p></div>
+        </div>
+      </section>
+
+      <!-- FLOW HAIR -->
+      <section class="page" id="page-flow-hair"></section>
+
+      <!-- FLOW SLEEP -->
+      <section class="page" id="page-flow-sleep"></section>
+
+      <!-- SHIELD IMMUNE -->
+      <section class="page" id="page-shield-immune"></section>
+
+      <!-- SHIELD VITALITY -->
+      <section class="page" id="page-shield-vitality"></section>
+
+      <!-- SHIELD HEART -->
+      <section class="page" id="page-shield-heart"></section>
+
+      <!-- DISCARDED -->
+      <section class="page" id="page-discarded">
+        <div class="status-row"><span class="chip neutral">Analisados e descartados</span></div>
+        <h1>2 ângulos que não sustentam uma oferta</h1>
+        <p class="subtitle">Vale registrar por que esses dois não entraram na lista — para não reabrir a discussão sem motivo.</p>
+
+        <div class="discard-grid">
+          <div class="discard-card">
+            <div class="tag">Flow · Bexiga feminina</div>
+            <h4>Dose inviável</h4>
+            <p>O estudo usou 10 g/dia de óleo de abóbora — 25 vezes a dose do Flow. Não cabe em softgel, e o saw palmetto não é indicado para gestantes.</p>
+          </div>
+          <div class="discard-card">
+            <div class="tag">Shield · Articulações</div>
+            <h4>Evidência fraca</h4>
+            <p>O boro tem só estudos pequenos e antigos sobre ossos, e a vitamina D3 está em dose modesta. Não sustenta um produto próprio.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPLIANCE -->
+      <section class="page" id="page-compliance">
+        <div class="status-row"><span class="chip neutral">Compliance · EUA</span></div>
+        <h1>Regra de copy: apoiar, nunca tratar</h1>
+        <p class="subtitle">Alegação de doença em suplemento chama atenção do FDA e da FTC. Revisar cada página com especialista em compliance antes de subir.</p>
+
+        <div class="compliance-grid">
+          <div class="compliance-box no">
+            <div class="ttl">Não escrever</div>
+            <ul>
+              <li>"Treats hair loss"</li>
+              <li>"Lowers high blood pressure"</li>
+              <li>"Works like TRT"</li>
+              <li>"Cures frequent urination"</li>
+            </ul>
+          </div>
+          <div class="compliance-box yes">
+            <div class="ttl">Escrever</div>
+            <ul>
+              <li>"Supports healthy hair growth"</li>
+              <li>"Supports healthy blood pressure within normal range"</li>
+              <li>"Supports healthy free testosterone levels"</li>
+              <li>"Supports restful, uninterrupted sleep"</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+const PRODUCTS = {
+  "flow-hair": {
+    crumb: "Flow / Flow Hair",
+    group: "flow",
+    tag: "FLOW · PRODUTO 1 · PRIORIDADE MÁXIMA",
+    title: "Flow Hair",
+    subtitle: "Queda de cabelo masculina — mesma fórmula do Flow, novo ângulo",
+    status: [["priority-alta","Prioridade alta"],["ready","Fórmula pronta"]],
+    overview: "Flow Hair usa exatamente a fórmula atual do Flow (bloqueador natural de DHT) para atacar a queda de cabelo androgenética em vez da próstata. O mecanismo é o mesmo — inibição da 5-alfa-redutase — porque o DHT é o hormônio por trás das duas dores. É o produto #1 da fila de lançamento: maior evidência científica e zero necessidade de reformular.",
+    avatar: "Homem de 28 a 50 anos, entradas ou coroa rareando, com medo dos efeitos da finasterida.",
+    pain: "Cabelo afinando, confiança caindo, medo de um remédio que mexe na performance sexual.",
+    bestAngle: "Bata no medo da finasterida, não na vaidade. O público já sabe que existe solução (finasterida/minoxidil) — o que falta é uma alternativa sem o risco sexual. Esse é o gancho mais forte: contornar o DHT, sem contornar a libido.",
+    mainHook: "“Block DHT at the root, without touching your performance.”",
+    hooks: [
+      ["Original", "“Block DHT at the root, without touching your performance.”"],
+      ["Medo / contraste", "“The hair-loss pill men stopped taking because of what it did in bed — here’s the natural alternative.”"],
+      ["Mecanismo", "“Finasteride blocks DHT everywhere in your body. This blocks it just where it matters.”"],
+      ["Prova / curiosidade", "“76 men regrew hair with 400mg of a pumpkin seed extract. No prescription.”"],
+      ["Conexão de dor", "“Your hairline and your prostate share the same enemy: DHT.”"]
+    ],
+    objections: [
+      ["Já usei minoxidil/outros produtos e não funcionou", "Minoxidil age no folículo, não na causa. Flow Hair ataca a raiz do problema (produção de DHT) — mecanismo diferente e complementar."],
+      ["Tenho medo de efeitos colaterais sexuais, como com a finasterida", "Fórmula 100% com ativos vegetais (saw palmetto, abóbora, urtiga), sem a ação hormonal sistêmica documentada na finasterida."],
+      ["Quanto tempo demora pra ver resultado?", "Honestidade: o estudo-base usou 24 semanas (~6 meses). Por isso a oferta empurra kits de 3 e 6 meses — já alinhando expectativa com o resultado real."],
+      ["É caro perto de um xampu ou vitamina qualquer", "Compare com o custo de consulta dermatológica + receita + risco de efeito colateral; aqui é uma fórmula com estudo clínico publicado."]
+    ],
+    proof: "Óleo de semente de abóbora, 400 mg/dia por 24 semanas, aumentou a contagem de cabelo vs. placebo em estudo com 76 homens (Cho et al., 2014).",
+    formula: [["Saw Palmetto CO2","320 mg"],["Pumpkin Seed Oil","400 mg"],["Beta-Sitosterol","200 mg"],["Nettle Root","180 mg"],["Pygeum africanum","140 mg"]],
+    doseNote: "Dose já bate com a faixa estudada (saw palmetto 100–320 mg). Fórmula pronta, sem ajuste necessário.",
+    offer: "Resultado leva de 4 a 6 meses — a oferta deve empurrar kits de 3 e 6 meses (ticket médio maior, menor frustração por expectativa mal calibrada).",
+    complianceAvoid: ["“Treats hair loss”"],
+    complianceUse: ["“Supports healthy hair growth”"]
+  },
+
+  "flow-sleep": {
+    crumb: "Flow / Flow Sleep",
+    group: "flow",
+    tag: "FLOW · PRODUTO 2",
+    title: "Flow Sleep",
+    subtitle: "Dormir a noite inteira — mesma fórmula do Flow, ângulo de sono",
+    status: [["priority-media","Prioridade média"],["ready","Fórmula pronta"]],
+    overview: "Mesma fórmula do Flow (saw palmetto, beta-sitosterol, pygeum etc.), vendida para quem acorda várias vezes por noite — sem nunca falar de próstata. Tira a vergonha do tema e abre um público de sono, bem maior que o público 'saúde da próstata'.",
+    avatar: "Homem 50+ que acorda de 2 a 4 vezes por noite e não se vê como 'paciente de próstata' — se vê como alguém com problema de sono.",
+    pain: "Sono picado, cansaço o dia inteiro, irritação. A causa é urinária, mas ele sente (e descreve) como insônia.",
+    bestAngle: "Nunca mencionar próstata. Vender 100% como solução de sono ininterrupto — a dor emocional é o cansaço e a irritabilidade, não a bexiga.",
+    mainHook: "“Stop waking up at 3 a.m. to pee.”",
+    hooks: [
+      ["Original", "“Stop waking up at 3 a.m. to pee.”"],
+      ["Curiosidade", "“The real reason you can’t sleep through the night after 50.”"],
+      ["Reframe", "“It’s not insomnia. It’s your bladder waking you up — and there’s a fix.”"],
+      ["Benefício direto", "“Sleep 7 hours straight again, without touching your bladder with drugs.”"]
+    ],
+    objections: [
+      ["Achei que fosse insônia, por que um suplemento vai ajudar no sono?", "A causa real da maioria dos despertares depois dos 50 é urinária, não mental — ao reduzir a frequência noturna, o sono volta a ser contínuo."],
+      ["Já tomei melatonina e não resolveu", "Melatonina ataca o sistema do sono; Flow Sleep ataca a causa física que interrompe o sono, por isso funciona onde a melatonina não chega."],
+      ["Tenho vergonha de falar sobre próstata", "A comunicação inteira é sobre sono — o cliente nunca precisa associar o produto à próstata para se identificar com a dor."]
+    ],
+    proof: "Herda a evidência da oferta Flow + Shield atual: saw palmetto, beta-sitosterol e pygeum, usados para reduzir a frequência urinária noturna.",
+    formula: [["Saw Palmetto CO2","320 mg"],["Pumpkin Seed Oil","400 mg"],["Beta-Sitosterol","200 mg"],["Nettle Root","180 mg"],["Pygeum africanum","140 mg"]],
+    doseNote: "Fórmula atual já serve. Nenhum ajuste necessário.",
+    offer: "Entra no público de sono — bem maior que o de próstata — e remove a barreira de vergonha do tema.",
+    complianceAvoid: ["“Cures frequent urination”"],
+    complianceUse: ["“Supports restful, uninterrupted sleep”"]
+  },
+
+  "shield-immune": {
+    crumb: "Shield / Shield Immune",
+    group: "shield",
+    tag: "SHIELD · PRODUTO 4",
+    title: "Shield Immune",
+    subtitle: "O escudo do inverno",
+    status: [["priority-alta","Prioridade alta (sazonal)"],["ready","Fórmula pronta"]],
+    overview: "É o ângulo mais fácil de aprovar em anúncio — zinco, quercetina e D3 formam a combinação clássica de imunidade que o público já reconhece. Vender como produto sazonal, escalando de outubro a março.",
+    avatar: "Adulto 35+, pais com filhos na escola, quem fica doente todo inverno.",
+    pain: "Gripes repetidas, dias de trabalho perdidos, medo da temporada de vírus.",
+    bestAngle: "Bater na recorrência (ficar doente toda época de frio) e na perda de tempo/produtividade com a família — não em 'imunidade' de forma abstrata.",
+    mainHook: "“The zinc + quercetin + D3 stack, in one daily softgel.”",
+    hooks: [
+      ["Original", "“The zinc + quercetin + D3 stack, in one daily softgel.”"],
+      ["Dor concreta", "“Stop losing a week of work every time flu season hits.”"],
+      ["Mecanismo", "“The 3 nutrients your immune system runs low on every winter.”"],
+      ["Identidade", "“One softgel a day, so you’re not the one who gets sick again this year.”"]
+    ],
+    objections: [
+      ["Já tomo vitamina C, por que mais isso?", "Zinco, quercetina e D3 atuam em vias diferentes da vitamina C — é uma combinação mais completa, não concorrente."],
+      ["Suplemento de imunidade não é tudo igual?", "A dose e a combinação dos 3 ativos é o diferencial — detalhar a dosagem exata no rótulo reforça a credibilidade frente a genéricos."],
+      ["Vou precisar tomar o ano todo?", "Não — a oferta é sazonal (outubro a março), o que facilita a decisão de compra e o orçamento do cliente."]
+    ],
+    proof: "Zinco, quercetina e vitamina D3 formam a combinação clássica de imunidade reconhecida no mercado. Validar estudos específicos antes de usar como claim de copy.",
+    formula: [["Zinco bisglicinato","20 mg"],["Quercetina","400 mg"],["Licopeno","12 mg"],["Vitamina D3","2.000 IU"],["Boro","3 mg"],["Cobre","1 mg"]],
+    doseNote: "Fórmula atual serve. Licopeno, boro e cobre entram como 'bônus antioxidante'.",
+    offer: "Ângulo mais fácil de aprovar em anúncio. Escalar mídia de outubro a março.",
+    complianceAvoid: [],
+    complianceUse: []
+  },
+
+  "shield-vitality": {
+    crumb: "Shield / Shield Vitality",
+    group: "shield",
+    tag: "SHIELD · PRODUTO 3",
+    title: "Shield Vitality",
+    subtitle: "Testosterona e energia",
+    status: [["priority-media","Prioridade média"],["adjust","Ajustar boro (3mg → 6–10mg)"]],
+    overview: "Usa o mesmo estoque de micronutrientes do Shield (zinco, quercetina, licopeno, D3, boro, cobre), mas precisa de um ajuste de dose no boro para sustentar o ângulo de testosterona com evidência mais forte.",
+    avatar: "Homem de 40 a 60 anos, cansado, libido baixa, barriga que não sai.",
+    pain: "Sente que 'perdeu o gás' e não quer partir para reposição hormonal nem injeção.",
+    bestAngle: "Vender como alternativa natural e simples à TRT — 3 minerais, não uma injeção ou gel hormonal. Esse gancho minimiza o medo da reposição hormonal 'pesada'.",
+    mainHook: "“The 3 minerals men over 40 run out of.”",
+    hooks: [
+      ["Original", "“The 3 minerals men over 40 run out of.”"],
+      ["Antes do passo pesado", "“Before you consider TRT, try the 3-mineral stack that supports it naturally.”"],
+      ["Prova", "“A mineral that raised free testosterone ~28% in one week, in a pilot study.”"],
+      ["Sem fricção médica", "“No needles. No gels. Just the minerals your body stopped making enough of.”"]
+    ],
+    objections: [
+      ["Reposição hormonal (TRT) não seria mais eficaz?", "TRT é outro patamar de intervenção, com efeitos colaterais e acompanhamento médico. Shield Vitality é o primeiro passo natural, sem receita."],
+      ["O estudo do boro é muito pequeno (8 homens)", "É um resultado piloto promissor — por isso a dose está sendo ajustada para a faixa mais estudada (6–10mg) antes do lançamento, com total transparência na comunicação."],
+      ["Testosterona baixa é só idade, dá pra reverter mesmo?", "Zinco, boro e vitamina D já têm papel documentado na síntese hormonal; a proposta é dar suporte ao que o corpo já produz, não substituir hormônio."]
+    ],
+    proof: "Boro 6 mg/dia por 1 semana elevou a testosterona livre em cerca de 28% em estudo piloto com 8 homens.",
+    formula: [["Zinco bisglicinato","20 mg"],["Quercetina","400 mg"],["Licopeno","12 mg"],["Vitamina D3","2.000 IU"],["Boro","3 mg → ajustar para 6–10 mg"],["Cobre","1 mg"]],
+    doseNote: "Ajustar boro de 3mg para 6–10mg. Zinco e D3 já estão ok.",
+    offer: "Porta de entrada para o funil de disfunção erétil (Veo) como upsell.",
+    complianceAvoid: ["“Works like TRT”"],
+    complianceUse: ["“Supports healthy free testosterone levels”"]
+  },
+
+  "shield-heart": {
+    crumb: "Shield / Shield Heart",
+    group: "shield",
+    tag: "SHIELD · PRODUTO 5",
+    title: "Shield Heart",
+    subtitle: "Pressão e circulação",
+    status: [["priority-media","Prioridade média"],["adjust","Ajustar quercetina e licopeno"]],
+    overview: "Usa o mesmo estoque de micronutrientes do Shield, com ajuste de dose em quercetina e licopeno, para sustentar o ângulo de pressão arterial com a evidência disponível.",
+    avatar: "Homens e mulheres 50+ com pressão 'no limite' que ainda não querem tomar remédio.",
+    pain: "Medo de infarto e AVC, o médico mandando 'ficar de olho na pressão'.",
+    bestAngle: "Vender como o passo antes do remédio — para quem está no território 'pressão no limite', preocupado, mas ainda não medicado.",
+    mainHook: "“The tomato compound that supports healthy blood pressure.”",
+    hooks: [
+      ["Original", "“The tomato compound that supports healthy blood pressure.”"],
+      ["Antes da receita", "“Your doctor said to keep an eye on your pressure. Here’s what to do about it before the prescription.”"],
+      ["Prova", "“Lycopene above 12mg/day was linked to lower systolic pressure in a meta-analysis.”"],
+      ["Simplicidade", "“2 nutrients — one from tomatoes, one from onions — studied for healthy blood pressure support.”"]
+    ],
+    objections: [
+      ["Minha pressão já é alta, isso substitui o remédio?", "Não — é um suporte para quem está no território preventivo ('no limite'), nunca um substituto de tratamento médico prescrito."],
+      ["Isso realmente baixa a pressão?", "A comunicação deve usar sempre 'apoia a pressão arterial saudável dentro da faixa normal' — nunca prometer queda de pressão alta diagnosticada."],
+      ["Por que licopeno e quercetina e não um medicamento mais conhecido?", "Ambos têm respaldo em meta-análises e estudos clínicos específicos sobre pressão, citados na prova do produto."]
+    ],
+    proof: "Licopeno acima de 12mg/dia reduziu a pressão sistólica (meta-análise, 2013). Quercetina acima de 500mg reduziu a pressão em média 4,45 mmHg (estudo de 2016).",
+    formula: [["Zinco bisglicinato","20 mg"],["Quercetina","400 mg → ajustar para 500+ mg"],["Licopeno","12 mg → ajustar para 15+ mg"],["Vitamina D3","2.000 IU"],["Boro","3 mg"],["Cobre","1 mg"]],
+    doseNote: "Ajustar quercetina de 400 para 500+mg e licopeno de 12 para 15+mg.",
+    offer: "Copy deve usar sempre 'supports healthy blood pressure within normal range' — nunca 'baixa pressão alta'.",
+    complianceAvoid: ["“Lowers high blood pressure”"],
+    complianceUse: ["“Supports healthy blood pressure within normal range”"]
+  }
+};
+
+function renderProduct(p){
+  const groupClass = p.group === "flow" ? "flow" : "";
+  const statusChips = p.status.map(s => `<span class="chip ${s[0]}">${s[1]}</span>`).join("");
+  const hooksHtml = p.hooks.map(h => `<li>${h[1]}<span class="meta">${h[0]}</span></li>`).join("");
+  const objHtml = p.objections.map(o => `<div class="obj"><div class="q">${o[0]}</div><div class="a">${o[1]}</div></div>`).join("");
+  const formulaRows = p.formula.map(f => `<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join("");
+  const avoidHtml = p.complianceAvoid.length ? p.complianceAvoid.map(x=>`<li>${x}</li>`).join("") : "<li>—</li>";
+  const useHtml = p.complianceUse.length ? p.complianceUse.map(x=>`<li>${x}</li>`).join("") : "<li>—</li>";
+
+  return `
+    <div class="status-row">
+      <span class="chip neutral">${p.tag}</span>
+      ${statusChips}
+    </div>
+    <h1>${p.title}</h1>
+    <p class="subtitle">${p.subtitle}</p>
+
+    <div class="overview-box">${p.overview}</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="label">Avatar / público-alvo</div>
+        <p>${p.avatar}</p>
+      </div>
+      <div class="card accent-left ${groupClass}">
+        <div class="label">Maior dor</div>
+        <p>${p.pain}</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="label">Melhor ângulo pra bater</div>
+      <p>${p.bestAngle}</p>
+      <div class="hook-quote">${p.mainHook}</div>
+    </div>
+
+    <div class="section-title">Ganchos (hooks)</div>
+    <ul class="hooks-list">${hooksHtml}</ul>
+
+    <div class="section-title">Objeções mais comuns</div>
+    ${objHtml}
+
+    <div class="section-title">Prova / evidência</div>
+    <div class="card"><p>${p.proof}</p></div>
+
+    <div class="section-title">Fórmula e dose</div>
+    <table><tr><th>Ativo</th><th>Dose</th></tr>${formulaRows}</table>
+    <p class="dose-note">${p.doseNote}</p>
+
+    <div class="section-title">Oferta / estratégia comercial</div>
+    <div class="card"><p>${p.offer}</p></div>
+
+    <div class="section-title">Compliance específico deste produto</div>
+    <div class="compliance-grid">
+      <div class="compliance-box no"><div class="ttl">Não escrever</div><ul>${avoidHtml}</ul></div>
+      <div class="compliance-box yes"><div class="ttl">Escrever</div><ul>${useHtml}</ul></div>
+    </div>
+  `;
+}
+
+Object.keys(PRODUCTS).forEach(key => {
+  document.getElementById("page-" + key).innerHTML = renderProduct(PRODUCTS[key]);
+});
+
+const crumbs = {
+  overview: "Estratégia / Visão Geral",
+  flagship: "Flagship / Flow + Shield (Próstata)",
+  discarded: "Referência / Ângulos descartados",
+  compliance: "Referência / Regras de compliance"
+};
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  const target = document.getElementById("page-" + id);
+  if(target) target.classList.add("active");
+  const navItem = document.querySelector(`.nav-item[data-page="${id}"]`);
+  if(navItem) navItem.classList.add("active");
+  const crumb = document.getElementById("crumb");
+  crumb.textContent = crumbs[id] || (PRODUCTS[id] ? PRODUCTS[id].crumb : id);
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll(".nav-item").forEach(item => {
+  item.addEventListener("click", () => showPage(item.getAttribute("data-page")));
+});
+
+document.querySelectorAll(".spinoff-card").forEach(card => {
+  card.addEventListener("click", () => showPage(card.getAttribute("data-goto")));
+});
+</script>
+</body>
+</html>
